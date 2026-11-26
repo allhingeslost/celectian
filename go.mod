@@ -1,11 +1,11 @@
 module github.com/allhingeslost/celectian
 
-go 1.25.1
+go 1.27.4
 
 require (
 	github.com/lithammer/shortuuid v3.0.0+incompatible
-	github.com/redis/go-redis/v9 v9.14.0
-	golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e
+	github.com/redis/go-redis/v9 v9.24.0
+	golang.org/x/sync v0.25.0
 )
 
 require (
