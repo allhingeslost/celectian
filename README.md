@@ -1,6 +1,6 @@
-# BastionCache Go
+# Celectian
 
-BastionCache Go is a robust and versatile caching package for Go, compatible with various caching systems, including Redis, RedisCluster, ValKey, KeyDB, DragonflyDB, and Apache Kvrocks. 
+Celectian is a robust and versatile caching package for Go, compatible with various caching systems, including Redis, RedisCluster, ValKey, KeyDB, DragonflyDB, and Apache Kvrocks. 
 It provides a comprehensive set of features to enhance the reliability and performance of your caching strategy.
 
 ## Features
@@ -19,15 +19,15 @@ It provides a comprehensive set of features to enhance the reliability and perfo
 
 ## Installation
 
-To install BastionCache Go, use the following command:
+To install Celectian, use the following command:
 
 ```bash
-go get github.com/allhingeslost/bastioncache-go
+go get github.com/allhingeslost/celectian
 ```
 
 ## Usage
 
-Here's a basic examples of how to use BastionCache Go.
+Here's a basic examples of how to use Celectian.
 
 ```go
 package main
@@ -38,7 +38,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/allhingeslost/bastioncache-go"
+	"github.com/allhingeslost/celectian"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -55,8 +55,8 @@ func main() {
 		log.Fatalf("Error flushing DB: %v", err)
 	}
 
-	// Initialize BastionCache with Redis client and default options
-	cache := bastioncache.NewCache(rdb, bastioncache.NewDefaultOptions())
+	// Initialize Celectian with Redis client and default options
+	cache := celectian.NewCache(rdb, celectian.NewDefaultOptions())
 
 	// Set a key-value pair in the cache with a TTL of 10 seconds
 	err := cache.Set(context.Background(), "user:01J61BPPHMFH9VSF2T1R2ZXDA2", []byte("tester"), time.Second*10)
@@ -138,7 +138,7 @@ func main() {
 }
 ```
 
-Here's a basic examples of how to use BastionCache TypedCache.
+Here's a basic examples of how to use Celectian TypedCache.
 This leverages Go generics to enforce type safety, ensuring that only 
 specified types are stored and retried.
 
@@ -151,7 +151,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/allhingeslost/bastioncache-go"
+	"github.com/allhingeslost/celectian"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -168,12 +168,12 @@ func main() {
 		log.Fatalf("Error flushing DB: %v", err)
 	}
 
-	// Initialize BastionCache with Redis client and default options
-	cache := bastioncache.NewCache(rdb, bastioncache.NewDefaultOptions())
+	// Initialize Celectian with Redis client and default options
+	cache := celectian.NewCache(rdb, celectian.NewDefaultOptions())
 
 	// Initialize a TypedCache instance with string as the value type
 	// This enforces type safety, ensuring that only strings are stored and retrieved from the cache
-	typedCache := bastioncache.NewTypedCache[string](cache)
+	typedCache := celectian.NewTypedCache[string](cache)
 
 	// Set a key-value pair in the cache with a TTL of 10 seconds
 	err := typedCache.Set(context.Background(), "user:01J61BPPHMFH9VSF2T1R2ZXDA2", "tester", time.Second*10)
